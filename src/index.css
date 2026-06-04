@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Usamos o tamanho padrão do navegador (16px) como base para rem, */
+    /* e deixamos o tailwind.config.js forçar que todos os tokens de texto (xs, sm, etc.) sejam de no mínimo 18px. */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-brand-light text-brand-dark min-h-screen antialiased select-none;
+  }
+
+  /* Melhoria de foco para navegação por teclado (Acessibilidade WCAG 2.4.7) */
+  *:focus-visible {
+    @apply outline-none ring-4 ring-amber-500 ring-offset-2 !important;
+  }
+}
+
+/* Utilitários globais de toque */
+.touch-target {
+  min-height: 56px;
+  min-width: 56px;
+}
